@@ -12,26 +12,7 @@ Works with [Herdr](https://herdr.dev), Zellij, tmux, WezTerm and kitty. Herdr
 gets the most: peek at a pane, send prompts, resume and fork sessions, plus
 [two mods and four themes](#herdr-mods-and-themes) for the Herdr app.
 
-```
-╭ CLAUDE COMMAND CENTRAL ──────────────────────────────────────────────────────────────╮
-│ Today: $4.82 (1.4M tok)  │  Cache hit: 91.4%  │  5h: 42% (3h 12m left)  │  7d: 61% (2d 04h left)  │  $0.65/h│
-╰──────────────────────────────────────────────────────────────────────────────────────╯
-╭ ACTIVE AGENTS (4) ───────────────────────────────────────────────────────────────────╮
-│┏ ● 1 [w1:p2] audio-edge (feat/fft) ━━━━━━━━━┓╭ ● 2 [w1:p5] webapp-e2e ──────────────╮│
-│┃Task    : FFT windowing for edge inference  ┃│Task    : Flaky checkout e2e test      ││
-│┃Status  : BLOCKED (Bash: pytest -q) · 12s   ┃│Status  : ⠹ Running `Agent` ⤷2 · 3s   ││
-│┃Model   : sonnet-5-5 · high · acceptEdits   ┃│Model   : opus-5-5 · plan              ││
-│┃Context : [███████░░░] 68% (136k)           ┃│Context : [███░░░░░░░] 31% (62k)       ││
-│┃Cost    : $1.14  •  Turns: 18  •  turn 4m   ┃│Cost    : $0.45  •  Turns: 7  •  turn 9m││
-│┃Procs   : 96% · 320M · 4 procs              ┃│Procs   : 2% · 557M · 7 procs          ││
-│┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰───────────────────────────────────────╯│
-╰──────────────────────────────────────────────────────────────────────────────────────╯
-╭ SYSTEM ──────────────────────────────────────────────────────────────────────────────╮
-│CPU [██████░░]  80% (8c)  │  RAM [██████░░] 12.5G/16.0G  │  Swap 1.7G/3.0G  │  Disk 24.0G free│
-│Claude 9 live · 168% CPU · 3.1G RSS · 46 procs  │  Net ↓8K/s ↑7K/s  │  Load 12.8 8.0 6.2   │
-╰──────────────────────────────────────────────────────────────────────────────────────╯
- [click/1-9] focus pane  [←↑↓→/hjkl ⏎] select  [v] view  [s] sort  [m] monitor  [r] reset stats  [c] clear offline  [q] quit  [?] help
-```
+![The dashboard with six agents: blocked, done, running tools, thinking and offline](docs/cards.png)
 
 ## What it does
 
@@ -91,6 +72,10 @@ README are for macOS. The dashboard itself runs on Linux too.
 | `r`, `c` | Recount stats from new lines; drop offline agents |
 | `?`, `q` | All key bindings; quit (also Ctrl-C) |
 
+`v` switches to one row per agent:
+
+![List view: one row per agent](docs/list.png)
+
 Set `NO_COLOR` for monochrome output.
 
 ## Features in detail
@@ -104,6 +89,8 @@ open for up to about 10 minutes and prints Claude Code's decision. The dialog in
 the agent's pane works at the same time, and whichever answers first wins. Input
 that doesn't fit on screen, or was cut (over 8 KB per field), can only be denied
 here.
+
+![A permission request opened with a: the command, allow once or deny](docs/answer.png)
 
 `a` also answers the two other things agents wait for:
 
@@ -450,6 +437,11 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 cargo fmt
 ```
+
+To try the dashboard without real agents, or to take screenshots, run
+`scripts/demo.sh run` in one terminal and `scripts/demo.sh feed` in another. It
+uses its own socket and folders under `/tmp/cc-central-demo`, so real sessions
+are not touched. The pictures in this README are captures of that session.
 
 Code layout: `hooks.rs` (payload → status), `transcripts.rs` (incremental JSONL
 reader + watcher), `state.rs` (aggregation, 5h blocks), `sessions.rs` (pid

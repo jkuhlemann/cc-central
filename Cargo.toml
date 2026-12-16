@@ -1,0 +1,34 @@
+[package]
+name = "claude-central"
+version = "0.2.0"
+edition = "2024"
+description = "Command Central: a TUI dashboard for all running Claude Code agents (hooks + JSONL telemetry + click-to-focus multiplexer panes)"
+license = "MIT"
+readme = "README.md"
+rust-version = "1.88"
+
+[[bin]]
+name = "cc-central"
+path = "src/main.rs"
+
+[[bin]]
+name = "cc-report"
+path = "src/bin/cc-report.rs"
+
+[dependencies]
+anyhow = "1.0"
+chrono = "0.4"
+clap = { version = "4", features = ["derive", "env"] }
+crossterm = "0.29"
+dirs = "6"
+libc = "0.2"
+notify = "7"
+ratatui = "0.30"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sysinfo = { version = "0.39", default-features = false, features = ["system", "disk", "network"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
